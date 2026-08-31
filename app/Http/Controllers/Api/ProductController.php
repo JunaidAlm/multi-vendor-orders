@@ -51,13 +51,9 @@ class ProductController extends Controller
 
     public function delete(Request $request, int $id)
     {
-        $request->merge([
-            'id' => $id,
-        ]);
-
+        $request->merge(['id' => $id]);
         $data = (new ProductDTO)->delete($request);
         $data = $this->productService->delete($data);
-
         return response()->json($data, 200);
     }
 

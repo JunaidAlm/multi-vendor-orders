@@ -3,11 +3,14 @@
 namespace App\Services\ProductServices;
 
 use App\Repositories\ProductRepository;
+use App\Repositories\OrderRepository;
+use Illuminate\Validation\ValidationException;
 
 class ProductServiceImpl implements ProductService
 {
     public function __construct(
-        private ProductRepository $productRepository
+        private ProductRepository $productRepository,
+        private OrderRepository $orderRepository
     ) {
     }
 
@@ -84,19 +87,12 @@ class ProductServiceImpl implements ProductService
     public function delete(array $data): array
     {
         $user = $data['current_user'];
-
-        $product = $this->productRepository
-            ->findByIdAndUserId(
-                $data['id'],
-                $user->id
-            );
-
+        if ($this->orderRepository->hasActiveOrderForProduct($data['id'])) {
+            throw ValidationException::withMessages(['product' => 'An active order already exists for this product.']);
+        }
+        $product = $this->productRepository->findByIdAndUserId($data['id'], $user->id);
         $this->productRepository->delete($product);
-
-        return [
-            'message' => 'Product deleted successfully.',
-            'data' => [],
-        ];
+        return ['message' => 'Product deleted successfully.', 'data' => []];
     }
 
     public function getByVendor(array $data): array

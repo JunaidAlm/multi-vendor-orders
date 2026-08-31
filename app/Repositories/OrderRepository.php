@@ -4,7 +4,6 @@ namespace App\Repositories;
 
 use App\Models\Order;
 use App\Models\OrderItem;
-use Illuminate\Support\Facades\DB;
 
 class OrderRepository
 {
@@ -62,5 +61,17 @@ class OrderRepository
 
     public function updateStatus(int $orderId, string $status) {
         Order::where('id', $orderId)->update(['status' => $status]);
+    }
+
+    public function hasActiveOrderForVendor(int $vendorId): bool
+    {
+        return Order::where('vendor_id', $vendorId)->whereNotIn('status', ['delivered', 'cancelled'])->exists();
+    }
+
+    public function hasActiveOrderForProduct(int $productId): bool
+    {
+        return OrderItem::where('product_id', $productId)->whereHas('order', function ($query) {
+                $query->whereNotIn('status', ['delivered', 'cancelled']);
+            })->exists();
     }
 }

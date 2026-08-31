@@ -24,7 +24,7 @@ class AuthServiceImpl implements AuthService
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
-        return [
+        $data = [
             'user' => [
                 'id' => $user->id,
                 'name' => $user->name,
@@ -34,6 +34,7 @@ class AuthServiceImpl implements AuthService
 
             'token' => $token,
         ];
+        return ['message' => 'User registered successfully.','data' => $data];
     }
 
     public function login(array $data): array
@@ -60,7 +61,7 @@ class AuthServiceImpl implements AuthService
             ->createToken('auth_token')
             ->plainTextToken;
 
-        return [
+        $data = [
             'user' => [
                 'id' => $user->id,
                 'name' => $user->name,
@@ -70,23 +71,20 @@ class AuthServiceImpl implements AuthService
 
             'token' => $token,
         ];
+
+        return ['message' => 'Login successful.', 'data' => $data];
     }
 
     public function logout(array $data)
     {
         $user = $data['current_user'];
         $user->currentAccessToken()->delete();
+        return ['message' => 'Logout successful.', 'data' => []];
     }
 
     public function getProfile(array $data): array
     {
         $user = $data['current_user'];
-
-        return [
-            'id' => $user->id,
-            'name' => $user->name,
-            'email' => $user->email,
-            'user_type' => $user->user_type,
-        ];
+        return ['message' => 'User profile fetched successfully.', 'data' => ['id' => $user->id, 'name' => $user->name, 'email' => $user->email, 'user_type' => $user->user_type]];
     }
 }

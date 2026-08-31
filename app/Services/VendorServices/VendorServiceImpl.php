@@ -3,11 +3,14 @@
 namespace App\Services\VendorServices;
 
 use App\Repositories\VendorRepository;
+use App\Repositories\OrderRepository;
+use Illuminate\Validation\ValidationException;
 
 class VendorServiceImpl implements VendorService
 {
     public function __construct(
-        private VendorRepository $vendorRepository
+        private VendorRepository $vendorRepository,
+        private OrderRepository $orderRepository
     ) {
     }
 
@@ -84,14 +87,11 @@ class VendorServiceImpl implements VendorService
     public function delete(array $data): array
     {
         $user = $data['current_user'];
-
-        $vendor = $this->vendorRepository->findByIdAndUserId(
-                $data['id'],
-                $user->id
-            );
-
+        if ($this->orderRepository->hasActiveOrderForVendor($data['id'])) {
+            throw ValidationException::withMessages(['vendor_id' => 'An active order already exists for this vendor.']);
+        }
+        $vendor = $this->vendorRepository->findByIdAndUserId($data['id'], $user->id);
         $this->vendorRepository->delete($vendor);
-
         return ['message' => 'Vendor deleted successfully.', 'data' => []];
     }
 
