@@ -109,3 +109,7 @@ password: example123
 # API's
 
 Postman collection is present at root folder named 'multi vendor order.postman_collection.json'
+
+# UI Interface
+
+Frontend/index.html — Main frontend entry point located in the root directory.
