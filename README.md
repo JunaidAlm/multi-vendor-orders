@@ -88,28 +88,43 @@ The project uses **Laravel Sanctum**. After login, pass the returned token in pr
 Authorization: Bearer <your-token>
 ```
 
-# Sample Data
+## Sample Data
 
-For sample data execute multi-vendor-orders.sql
+To populate the database with sample data, execute the following SQL file:
 
-# Role based credentials
+`multi-vendor-orders.sql`
 
-Customer -
-email: john@example.com
-password: example123
+## Role-Based Credentials
 
-Vendor -
-email: jyfaxyme@mailinator.com
-password: example123
+Use the following credentials to log in with different user roles.
 
-Delivery Partner -
-email: dp@example.com
-password: example123
+### Customer
 
-# API's
+* **Email:** `john@example.com`
+* **Password:** `example123`
 
-Postman collection is present at root folder named 'multi vendor order.postman_collection.json'
+### Vendor
 
-# UI Interface
+* **Email:** `jyfaxyme@mailinator.com`
+* **Password:** `example123`
 
-Frontend/index.html — Main frontend entry point located in the root directory.
+### Delivery Partner
+
+* **Email:** `dp@example.com`
+* **Password:** `example123`
+
+## APIs
+
+The Postman collection is available in the root directory:
+
+`multi vendor order.postman_collection.json`
+
+Import this collection into Postman to test the available APIs.
+
+## UI Interface
+
+The main frontend entry point is located at:
+
+`Frontend/index.html`
+
+Open this file in a browser to access the frontend interface.
